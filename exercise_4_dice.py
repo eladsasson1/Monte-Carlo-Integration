@@ -118,8 +118,14 @@ class TwoDiceWindow(QMainWindow):
         return label
 
     def throw_dice(self) -> None:
-        """Roll two dice and update the display and sum distribution."""
-        raise NotImplementedError("Dice rolling will be implemented in the next step.")
+        """Roll two dice, update both dice images, increment the matching sum counter, and redraw."""
+        die1, die2 = np.random.randint(1, 7, size=2)
+        self.die1_label.setPixmap(self.dice_pixmaps[int(die1) - 1])
+        self.die2_label.setPixmap(self.dice_pixmaps[int(die2) - 1])
+
+        total = int(die1 + die2)
+        self.sum_counts[total - 2] += 1
+        self.update_chart()
 
     def start_over(self) -> None:
         """Reset counters, clear dice images, and redraw the empty chart."""
