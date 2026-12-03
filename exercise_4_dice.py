@@ -128,8 +128,11 @@ class TwoDiceWindow(QMainWindow):
         self.update_chart()
 
     def start_over(self) -> None:
-        """Reset counters, clear dice images, and redraw the empty chart."""
-        raise NotImplementedError("Reset behavior will be implemented in a later step.")
+        """Reset all 11 sum counters, clear both dice displays, and redraw the empty chart."""
+        self.sum_counts = [0] * 11
+        self.die1_label.clear()
+        self.die2_label.clear()
+        self.update_chart()
 
     def update_chart(self) -> None:
         """Clear and redraw the sum frequency bar chart on the existing canvas."""
